@@ -8,20 +8,22 @@
      tipo: "lista"  -> filas con badge y valor a la derecha
    ===================================================== */
 
+const P = n => `assets/personajes/T_UI_Camp_Status_Character_Glass_${String(n).padStart(4, "0")}.png`;
+
 const CV_ES = {
   sobremi: {
     menu: "SOBRE MÍ",
     titulo: "SOBRE MÍ",
     tipo: "texto",
     parrafos: [
-      "Ingeniero en <b>desarrollo web y videojuegos</b>. Me muevo entre la programación, la animación 3D y el diseño de interfaz.",
-      "Busco proyectos donde el código y el arte se toquen: UI que se sienta viva, feedback inmediato y sistemas que el jugador disfrute descubrir."
+      "Desarrollador de <b>software y videojuegos</b>. Construyo backends en Python (Django, FastAPI), interfaces en React y Next.js, y <b>agentes de IA</b> sobre la API de Claude. Estudio Ingeniería en Desarrollo de Videojuegos.",
+      "Busco proyectos donde el código y el diseño se toquen: sistemas que funcionen de punta a punta, UI que se sienta viva y feedback inmediato."
     ],
-    chips: ["PYTHON", "JAVASCRIPT", "C++", "C#", "SQL", "HTML5 / CSS3", "DJANGO", "REACT", "BLENDER", "FIGMA"],
+    chips: ["PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL", "C++", "C#", "BLENDER"],
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0001.png", tag: "LEADER", titulo: "Alberto Vázquez", desc: "Desarrollo web y videojuegos · Animación digital" },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0003.png", tag: "CLASE",  titulo: "Frontend + Animación 3D", desc: "Web interactiva, animación y prototipos de juego." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0007.png", tag: "ARMA",   titulo: "Python · JavaScript · C++ · Blender", desc: "Del backend al pulido visual." }
+      { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Software & Game Developer · Monterrey, México" },
+      { img: P(3), tag: "CLASE",  titulo: "Software + Videojuegos", desc: "Backends en Python, agentes de IA, interfaces web y prototipos de juego (Unity, Unreal)." },
+      { img: P(7), tag: "ARMA",   titulo: "Python · JavaScript · C++ · C# · Blender", desc: "Del backend y el despliegue al pulido visual." }
     ]
   },
 
@@ -30,10 +32,12 @@ const CV_ES = {
     titulo: "EDUCACIÓN",
     tipo: "filas",
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "ACTUAL",  titulo: "UVM", desc: "Estudiante actual." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "CARRERA", titulo: "Licenciatura en Animación Digital", desc: "Ingeniería en desarrollo web y videojuegos." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0009.png", tag: "CERT.",   titulo: "Certificación en Ingeniería en Inteligencia Artificial", desc: "Desarrollo e integración de sistemas de IA." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "CERT.",   titulo: "UI / UX", desc: "Certificación en diseño de interfaces." }
+      { img: P(4), tag: "CARRERA", titulo: "Ingeniería en Desarrollo de Videojuegos", desc: "Universidad del Valle de México (UVM) · En curso." },
+      { img: P(6), tag: "PREMIO",  titulo: "Excelencia Académica en Programación", desc: "UVM · 2026." },
+      { img: P(9), tag: "CERT.",   titulo: "Artificial Intelligence Engineer", desc: "IberoTech · 2025." },
+      { img: P(5), tag: "CERT.",   titulo: "Introducción a la Inteligencia Artificial", desc: "IberoTech · 2025." },
+      { img: P(8), tag: "CERT.",   titulo: "Curso especializado en Salesforce Agentforce", desc: "Salesforce." },
+      { img: P(2), tag: "CERT.",   titulo: "Diseño UI / UX", desc: "Certificación en diseño de interfaces." }
     ]
   },
 
@@ -41,35 +45,25 @@ const CV_ES = {
     menu: "HABILIDADES",
     titulo: "HABILIDADES",
     tipo: "filas",
-    /* tag = categoria, desc empieza con el nivel y sigue con lo concreto.
-       Revisa cada linea y quita lo que no domines. */
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0005.png", tag: "LENGUAJE", titulo: "Python",
-        desc: "Avanzado · Django · FastAPI · APIs REST · integración con la API de Claude · openpyxl" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0010.png", tag: "LENGUAJE", titulo: "JavaScript",
+      { img: P(5),  tag: "LENGUAJE", titulo: "Python",
+        desc: "Avanzado · Django · FastAPI · APIs REST · integración con la API de Claude · agentes de IA con tool calling" },
+      { img: P(10), tag: "LENGUAJE", titulo: "JavaScript",
         desc: "Intermedio · ES6+ · React · Next.js · manipulación del DOM · eventos · Web Audio API" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0001.png", tag: "LENGUAJE", titulo: "HTML5 · CSS3",
-        desc: "Dominio · maquetación responsiva · Flexbox · Grid · animaciones y transforms · mobile-first" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0008.png", tag: "LENGUAJE", titulo: "C++ · C#",
+      { img: P(1),  tag: "LENGUAJE", titulo: "HTML5 · CSS3",
+        desc: "Maquetación responsiva · Flexbox · Grid · animaciones y transforms · mobile-first" },
+      { img: P(3),  tag: "LENGUAJE", titulo: "SQL",
+        desc: "MySQL · modelado de datos · consultas" },
+      { img: P(8),  tag: "MOTORES",  titulo: "Unreal Engine · Unity",
         desc: "Proyectos de videojuegos en Unreal Engine (C++) y Unity (C#)" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0003.png", tag: "LENGUAJE", titulo: "SQL",
-        desc: "Intermedio · MySQL · modelado de datos · consultas" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "HERRAMIENTAS", titulo: "Git · Docker · AWS",
-        desc: "Control de versiones y pull requests · contenedores · despliegue en servidor EC2" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "3D", titulo: "Blender",
+      { img: P(4),  tag: "HERRAMIENTAS", titulo: "Git · Docker · AWS",
+        desc: "Git/GitHub · contenedores Docker · despliegue en servidor AWS EC2" },
+      { img: P(6),  tag: "3D", titulo: "Blender",
         desc: "Modelado · animación 3D · render" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0007.png", tag: "DISEÑO", titulo: "Figma · Suite de Adobe",
-        desc: "Prototipado · sistemas de diseño · UI/UX · Photoshop · Illustrator · After Effects" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "VIDEO", titulo: "Premiere Pro",
-        desc: "Edición y montaje · corrección de color · exportación para web y redes" }
+      { img: P(7),  tag: "DISEÑO", titulo: "Figma · Suite de Adobe",
+        desc: "Prototipado · UI/UX · Photoshop · Illustrator · After Effects · Premiere Pro" },
+      { img: P(9),  tag: "IDIOMAS", titulo: "Español · Inglés",
+        desc: "Español nativo · Inglés B2 (intermedio alto)" }
     ]
   },
 
@@ -77,30 +71,16 @@ const CV_ES = {
     menu: "PROYECTOS",
     titulo: "PROYECTOS",
     tipo: "lista",
-    /* valor = el chip negro de la derecha. Aqui lo uso para el stack,
-       que en un CV de programador dice mas que el año. */
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0005.png", tag: "IA", titulo: "Athena — Asistente inmobiliario con IA",
-        desc: "Creación completa de una IA inmobiliaria. Chat multi-inquilino: un servidor atiende a varias inmobiliarias, cada una con su marca e inventario. Busca en el inventario real, resuelve dudas y califica al prospecto.",
+      { img: P(5), tag: "IA", titulo: "Athena — Agente de IA inmobiliario",
+        desc: "Producto personal. Agente de IA con tool calling: el modelo decide por sí mismo cuándo buscar en el inventario de propiedades y responde con los resultados. Integración con la API de Claude y lectura de inventarios reales en Excel. Arquitectura multi-inquilino: un servidor atiende a varias inmobiliarias, cada una con su marca e inventario. Responde dudas y califica prospectos antes de pasarlos a un agente.",
         valor: "FastAPI · Claude API", badge: "NEW" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "WEB", titulo: "RedNorte — Página web y CRM",
-        desc: "Creación de la página y del CRM. Inventario de propiedades con paginación y filtros, herramientas de estimación de valor y reporte de vendibilidad, captación y gestión de prospectos, y reportes de mercado.",
-        valor: "Next.js · React" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "SISTEMA", titulo: "Avalo Garantías Jurídicas",
-        desc: "Creación de la plataforma: expedientes, cobranzas e investigaciones, con módulos de personas, inmuebles y documentos. Desplegada en servidor AWS.",
-        valor: "Django · MySQL · Docker" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0008.png", tag: "IA", titulo: "Proyecto Einstein",
-        desc: "Integrante del equipo de desarrollo de inteligencia artificial." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "WEB", titulo: "Este CV interactivo",
-        desc: "Interfaz estilo Persona 3 con menú navegable por teclado y sonido, en HTML, CSS y JavaScript puro, sin librerías.",
+      { img: P(2), tag: "WEB", titulo: "Este CV interactivo",
+        desc: "Interfaz estilo Persona 3 navegable con teclado, con sonido generado y versiones en español e inglés, en HTML, CSS y JavaScript puro.",
         valor: "JS · CSS" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0010.png", tag: "3D", titulo: "Animaciones para videojuegos",
-        desc: "Animación 3D en proyectos de videojuegos." }
+      { img: P(10), tag: "3D", titulo: "Animaciones para videojuegos",
+        desc: "Animación 3D en proyectos de videojuegos.",
+        valor: "Blender" }
     ]
   },
 
@@ -109,26 +89,16 @@ const CV_ES = {
     titulo: "EXPERIENCIA",
     tipo: "filas",
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0005.png", tag: "DESARROLLO", titulo: "Athena — IA inmobiliaria",
-        desc: "Creación del asistente de principio a fin: backend en FastAPI, integración con la API de Claude, arquitectura multi-inquilino y lectura de inventarios reales." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "DESARROLLO", titulo: "RedNorte — Página web y CRM",
-        desc: "Creación del sitio y del CRM en Next.js: inventario de propiedades, herramientas de valuación, captación y gestión de prospectos." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "DESARROLLO", titulo: "Avalo Garantías Jurídicas",
-        desc: "Creación de la plataforma en Django con MySQL: expedientes, cobranzas e investigaciones. Contenedores Docker y despliegue en AWS." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0010.png", tag: "FREELANCE", titulo: "Desarrollador Frontend Jr.",
-        desc: "Creación de varias páginas web a medida." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0008.png", tag: "PERSONAL", titulo: "Creador de contenido técnico",
-        desc: "Material y tutoriales sobre desarrollo y diseño." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "SOPORTE", titulo: "Soporte de Sistemas",
-        desc: "Mantenimiento de equipos y atención a usuarios." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0009.png", tag: "ATENCIÓN", titulo: "Servicio al cliente",
-        desc: "Trato directo con usuarios y clientes." }
+      { img: P(4), tag: "2026 – HOY", titulo: "Avalo Garantías Jurídicas · Project Manager & Developer",
+        desc: "Monterrey (híbrido). Construí la plataforma de la empresa para expedientes, cobranzas e investigaciones, con módulos de personas, inmuebles y documentos (Django, MySQL). La puse en contenedores con Docker y la desplegué en un servidor AWS EC2." },
+      { img: P(6), tag: "2025 – 2026", titulo: "RedNorte · Project Manager & Developer",
+        desc: "Monterrey (híbrido). Construí el sitio web y el CRM en Next.js y React: inventario de propiedades con paginación y filtros. Desarrollé herramientas de estimación de valor y reportes de vendibilidad y de mercado, y la API de captación y gestión de prospectos." },
+      { img: P(8), tag: "2025", titulo: "Salesforce · AI Trainer & Developer · Einstein",
+        desc: "Remoto (Estados Unidos). Entrené Salesforce Einstein hasta su lanzamiento público: escribí y evalué respuestas del modelo, marcando salidas correctas e incorrectas y corrigiendo al modelo. Escribí código como parte del equipo de desarrollo de Einstein." },
+      { img: P(10), tag: "2023 – HOY", titulo: "Freelance · Web Developer",
+        desc: "Remoto. Construí el sitio web y el CRM de Tu Seminuevo, agencia de autos seminuevos (HTML, CSS), y sitios a medida con diseño responsivo y optimización de rendimiento." },
+      { img: P(9), tag: "2023", titulo: "Customer Service Associate",
+        desc: "Monterrey. Atención directa a clientes, soporte a usuarios y mantenimiento de equipos." }
     ]
   },
 
@@ -136,24 +106,13 @@ const CV_ES = {
     menu: "CONTACTO",
     titulo: "CONTACTO",
     tipo: "social",
-    /* valor = el texto del chip negro de la derecha.
-       Si quieres el chip con cifra tipo juego (VIEWS 3.4M), agrega
-       etiqueta: "VIEWS" junto a valor: "3.4M".
-       badge: "NEW" saca el sello rojo. */
     filas: [
-      { icono: "IG", tag: "INSTAGRAM", titulo: "@rosinante.worst",
-        valor: "ABRIR", badge: "NEW",
-        url: "https://www.instagram.com/rosinante.worst" },
-
       { icono: "GH", tag: "GITHUB", titulo: "github.com/beto-worst",
         valor: "ABRIR",
         url: "https://github.com/beto-worst" },
-
       { icono: "IN", tag: "LINKEDIN", titulo: "linkedin.com/in/alberto-vazquez",
         valor: "ABRIR",
         url: "https://www.linkedin.com/in/alberto-vazquez-590a5a43b/" },
-
-
       { icono: "@", tag: "EMAIL", titulo: "albertovazquezavl50@gmail.com",
         valor: "ESCRIBIR",
         url: "mailto:albertovazquezavl50@gmail.com" }
@@ -167,14 +126,14 @@ const CV_EN = {
     titulo: "ABOUT ME",
     tipo: "texto",
     parrafos: [
-      "Engineer in <b>web and game development</b>. I move between programming, 3D animation and interface design.",
-      "I look for projects where code and art meet: UI that feels alive, immediate feedback, and systems players enjoy discovering."
+      "<b>Software and game developer</b>. I build Python backends (Django, FastAPI), React and Next.js interfaces, and <b>AI agents</b> on the Claude API. Currently studying Video Game Development Engineering.",
+      "I look for projects where code and design meet: systems that work end to end, UI that feels alive, and immediate feedback."
     ],
-    chips: ["PYTHON", "JAVASCRIPT", "C++", "C#", "SQL", "HTML5 / CSS3", "DJANGO", "REACT", "BLENDER", "FIGMA"],
+    chips: ["PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL", "C++", "C#", "BLENDER"],
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0001.png", tag: "LEADER", titulo: "Alberto Vázquez", desc: "Web and game development · Digital animation" },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0003.png", tag: "CLASS",  titulo: "Frontend + 3D Animation", desc: "Interactive web, animation and game prototypes." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0007.png", tag: "WEAPON",   titulo: "Python · JavaScript · C++ · Blender", desc: "From backend to visual polish." }
+      { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Software & Game Developer · Monterrey, Mexico" },
+      { img: P(3), tag: "CLASS",  titulo: "Software + Games", desc: "Python backends, AI agents, web interfaces and game prototypes (Unity, Unreal)." },
+      { img: P(7), tag: "WEAPON", titulo: "Python · JavaScript · C++ · C# · Blender", desc: "From backend and deployment to visual polish." }
     ]
   },
 
@@ -183,10 +142,12 @@ const CV_EN = {
     titulo: "EDUCATION",
     tipo: "filas",
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "CURRENT",  titulo: "UVM", desc: "Currently enrolled." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "DEGREE", titulo: "BA in Digital Animation", desc: "Engineering in web and game development." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0009.png", tag: "CERT.",   titulo: "Certification in Artificial Intelligence Engineering", desc: "Development and integration of AI systems." },
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "CERT.",   titulo: "UI / UX", desc: "Interface design certification." }
+      { img: P(4), tag: "DEGREE", titulo: "B.Eng. in Video Game Development", desc: "Universidad del Valle de México (UVM) · In progress." },
+      { img: P(6), tag: "AWARD",  titulo: "Academic Excellence in Programming", desc: "UVM · 2026." },
+      { img: P(9), tag: "CERT.",  titulo: "Artificial Intelligence Engineer", desc: "IberoTech · 2025." },
+      { img: P(5), tag: "CERT.",  titulo: "Introduction to Artificial Intelligence", desc: "IberoTech · 2025." },
+      { img: P(8), tag: "CERT.",  titulo: "Specialized Training Course in Salesforce Agentforce", desc: "Salesforce." },
+      { img: P(2), tag: "CERT.",  titulo: "UI / UX Design", desc: "Interface design certification." }
     ]
   },
 
@@ -194,35 +155,25 @@ const CV_EN = {
     menu: "SKILLS",
     titulo: "SKILLS",
     tipo: "filas",
-    /* tag = categoria, desc empieza con el nivel y sigue con lo concreto.
-       Revisa cada linea y quita lo que no domines. */
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0005.png", tag: "LANGUAGE", titulo: "Python",
-        desc: "Advanced · Django · FastAPI · REST APIs · Claude API integration · openpyxl" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0010.png", tag: "LANGUAGE", titulo: "JavaScript",
+      { img: P(5),  tag: "LANGUAGE", titulo: "Python",
+        desc: "Advanced · Django · FastAPI · REST APIs · Claude API integration · AI agents with tool calling" },
+      { img: P(10), tag: "LANGUAGE", titulo: "JavaScript",
         desc: "Intermediate · ES6+ · React · Next.js · DOM manipulation · events · Web Audio API" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0001.png", tag: "LANGUAGE", titulo: "HTML5 · CSS3",
-        desc: "Proficient · responsive layout · Flexbox · Grid · animations and transforms · mobile-first" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0008.png", tag: "LANGUAGE", titulo: "C++ · C#",
+      { img: P(1),  tag: "LANGUAGE", titulo: "HTML5 · CSS3",
+        desc: "Responsive layout · Flexbox · Grid · animations and transforms · mobile-first" },
+      { img: P(3),  tag: "LANGUAGE", titulo: "SQL",
+        desc: "MySQL · data modeling · queries" },
+      { img: P(8),  tag: "ENGINES",  titulo: "Unreal Engine · Unity",
         desc: "Game projects in Unreal Engine (C++) and Unity (C#)" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0003.png", tag: "LANGUAGE", titulo: "SQL",
-        desc: "Intermediate · MySQL · data modeling · queries" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "TOOLS", titulo: "Git · Docker · AWS",
-        desc: "Version control and pull requests · containers · EC2 server deployment" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "3D", titulo: "Blender",
+      { img: P(4),  tag: "TOOLS", titulo: "Git · Docker · AWS",
+        desc: "Git/GitHub · Docker containers · AWS EC2 server deployment" },
+      { img: P(6),  tag: "3D", titulo: "Blender",
         desc: "Modeling · 3D animation · rendering" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0007.png", tag: "DESIGN", titulo: "Figma · Suite de Adobe",
-        desc: "Prototyping · design systems · UI/UX · Photoshop · Illustrator · After Effects" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "VIDEO", titulo: "Premiere Pro",
-        desc: "Editing · color grading · export for web and social media" }
+      { img: P(7),  tag: "DESIGN", titulo: "Figma · Adobe Suite",
+        desc: "Prototyping · UI/UX · Photoshop · Illustrator · After Effects · Premiere Pro" },
+      { img: P(9),  tag: "LANGUAGES", titulo: "Spanish · English",
+        desc: "Spanish (native) · English B2 (upper intermediate)" }
     ]
   },
 
@@ -230,30 +181,16 @@ const CV_EN = {
     menu: "PROJECTS",
     titulo: "PROJECTS",
     tipo: "lista",
-    /* valor = el chip negro de la derecha. Aqui lo uso para el stack,
-       que en un CV de programador dice mas que el año. */
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0005.png", tag: "IA", titulo: "Athena — AI real estate assistant",
-        desc: "Built a real estate AI from the ground up. Multi-tenant chat: one server serves several agencies, each with its own brand and inventory. It searches the real inventory, answers questions and qualifies leads.",
+      { img: P(5), tag: "AI", titulo: "Athena — AI agent for real estate",
+        desc: "Personal product. AI agent with tool calling: the model decides on its own when to search the property inventory and answers from the results. Claude API integration and parsing of real Excel property inventories. Multi-tenant architecture: one server serves several agencies, each with its own brand and inventory. Answers questions and qualifies leads before handing them to an agent.",
         valor: "FastAPI · Claude API", badge: "NEW" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "WEB", titulo: "RedNorte — Website and CRM",
-        desc: "Built the website and the CRM. Property inventory with pagination and filters, value estimation and sellability report tools, lead capture and management, and market reports.",
-        valor: "Next.js · React" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "SYSTEM", titulo: "Avalo Garantías Jurídicas",
-        desc: "Built the platform: case files, collections and investigations, with modules for people, properties and documents. Deployed on an AWS server.",
-        valor: "Django · MySQL · Docker" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0008.png", tag: "IA", titulo: "Proyecto Einstein",
-        desc: "Member of the artificial intelligence development team." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "WEB", titulo: "This interactive CV",
-        desc: "Persona 3 style interface with keyboard navigation and sound, in plain HTML, CSS and JavaScript, no libraries.",
+      { img: P(2), tag: "WEB", titulo: "This interactive CV",
+        desc: "Keyboard-navigable Persona 3–style interface with generated sound and ES/EN versions, written in plain HTML, CSS and JavaScript.",
         valor: "JS · CSS" },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0010.png", tag: "3D", titulo: "Game animations",
-        desc: "3D animation on game projects." }
+      { img: P(10), tag: "3D", titulo: "Game animations",
+        desc: "3D animation on game projects.",
+        valor: "Blender" }
     ]
   },
 
@@ -262,26 +199,16 @@ const CV_EN = {
     titulo: "EXPERIENCE",
     tipo: "filas",
     filas: [
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0005.png", tag: "DEV", titulo: "Athena — Real estate AI",
-        desc: "Built the assistant end to end: FastAPI backend, Claude API integration, multi-tenant architecture and real inventory parsing." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0006.png", tag: "DEV", titulo: "RedNorte — Website and CRM",
-        desc: "Built the site and the CRM in Next.js: property inventory, valuation tools, lead capture and management." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0004.png", tag: "DEV", titulo: "Avalo Garantías Jurídicas",
-        desc: "Built the platform in Django with MySQL: case files, collections and investigations. Docker containers and AWS deployment." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0010.png", tag: "FREELANCE", titulo: "Jr. Frontend Developer",
-        desc: "Built several custom websites." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0008.png", tag: "PERSONAL", titulo: "Technical content creator",
-        desc: "Material and tutorials on development and design." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0002.png", tag: "SUPPORT", titulo: "Systems Support",
-        desc: "Equipment maintenance and user support." },
-
-      { img: "assets/personajes/T_UI_Camp_Status_Character_Glass_0009.png", tag: "SERVICE", titulo: "Customer service",
-        desc: "Direct contact with users and clients." }
+      { img: P(4), tag: "2026 – NOW", titulo: "Avalo Garantías Jurídicas · Project Manager & Developer",
+        desc: "Monterrey (hybrid). Built the company platform for case files, collections and investigations, with modules for people, properties and documents (Django, MySQL). Containerized it with Docker and deployed it on an AWS EC2 server." },
+      { img: P(6), tag: "2025 – 2026", titulo: "RedNorte · Project Manager & Developer",
+        desc: "Monterrey (hybrid). Built the website and CRM in Next.js and React: property inventory with pagination and filters. Developed property value estimation and sellability report tools, market reports, and the lead capture and management API." },
+      { img: P(8), tag: "2025", titulo: "Salesforce · AI Trainer & Developer · Einstein",
+        desc: "Remote (United States). Trained Salesforce Einstein through its public release: wrote and evaluated model responses, flagging correct and incorrect outputs and correcting the model. Wrote code as part of the Einstein development team." },
+      { img: P(10), tag: "2023 – NOW", titulo: "Freelance · Web Developer",
+        desc: "Remote. Built the website and CRM for Tu Seminuevo, a used-car dealership (HTML, CSS), plus custom websites with responsive layout and performance optimization." },
+      { img: P(9), tag: "2023", titulo: "Customer Service Associate",
+        desc: "Monterrey. Direct customer attention, user support and equipment maintenance." }
     ]
   },
 
@@ -289,24 +216,13 @@ const CV_EN = {
     menu: "CONTACT",
     titulo: "CONTACT",
     tipo: "social",
-    /* valor = el texto del chip negro de la derecha.
-       Si quieres el chip con cifra tipo juego (VIEWS 3.4M), agrega
-       etiqueta: "VIEWS" junto a valor: "3.4M".
-       badge: "NEW" saca el sello rojo. */
     filas: [
-      { icono: "IG", tag: "INSTAGRAM", titulo: "@rosinante.worst",
-        valor: "OPEN", badge: "NEW",
-        url: "https://www.instagram.com/rosinante.worst" },
-
       { icono: "GH", tag: "GITHUB", titulo: "github.com/beto-worst",
         valor: "OPEN",
         url: "https://github.com/beto-worst" },
-
       { icono: "IN", tag: "LINKEDIN", titulo: "linkedin.com/in/alberto-vazquez",
         valor: "OPEN",
         url: "https://www.linkedin.com/in/alberto-vazquez-590a5a43b/" },
-
-
       { icono: "@", tag: "EMAIL", titulo: "albertovazquezavl50@gmail.com",
         valor: "WRITE",
         url: "mailto:albertovazquezavl50@gmail.com" }
@@ -374,14 +290,14 @@ const SFX = (() => {
 /* ============ IDIOMA ============ */
 const UI = {
   es: {
-    kicker: "CURRICULUM VITAE", rol: "GAME DEVELOPER", start: "PRESS START",
+    kicker: "CURRICULUM VITAE", rol: "SOFTWARE & GAME DEVELOPER", start: "PRESS START",
     mover: "MOVER", abrir: "ABRIR", sonido: "SONIDO",
     cambiar: "CAMBIAR", volver: "VOLVER", idioma: "ENGLISH",
     tocar: "TOCA UNA SECCIÓN", desliza: "DESLIZA PARA CAMBIAR",
     dias: ["DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"]
   },
   en: {
-    kicker: "CURRICULUM VITAE", rol: "GAME DEVELOPER", start: "PRESS START",
+    kicker: "CURRICULUM VITAE", rol: "SOFTWARE & GAME DEVELOPER", start: "PRESS START",
     mover: "MOVE", abrir: "OPEN", sonido: "SOUND",
     cambiar: "SWITCH", volver: "BACK", idioma: "ESPAÑOL",
     tocar: "TAP A SECTION", desliza: "SWIPE TO SWITCH",
