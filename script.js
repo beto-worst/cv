@@ -6,9 +6,11 @@
      tipo: "filas"  -> filas estilo STATUS (tag / titulo / desc)
      tipo: "stats"  -> filas con barra de nivel
      tipo: "lista"  -> filas con badge y valor a la derecha
+     tipo: "juegos" -> tarjetas con video de gameplay (clips)
    ===================================================== */
 
 const P = n => `assets/personajes/T_UI_Camp_Status_Character_Glass_${String(n).padStart(4, "0")}.png`;
+const J = n => `assets/juegos/${n}`;
 
 const CV_ES = {
   sobremi: {
@@ -16,14 +18,62 @@ const CV_ES = {
     titulo: "SOBRE MÍ",
     tipo: "texto",
     parrafos: [
-      "Desarrollador de <b>software y videojuegos</b>. Construyo backends en Python (Django, FastAPI), interfaces en React y Next.js, y <b>agentes de IA</b> sobre la API de Claude. Estudio Ingeniería en Desarrollo de Videojuegos.",
-      "Busco proyectos donde el código y el diseño se toquen: sistemas que funcionen de punta a punta, UI que se sienta viva y feedback inmediato."
+      "Desarrollador de <b>videojuegos y software</b>. Programo gameplay en <b>Unity con C#</b>: IA de enemigos, combate, misiones y HUD. También construyo backends en Python (Django, FastAPI), interfaces en React y <b>agentes de IA</b> sobre la API de Claude. Estudio Ingeniería en Desarrollo de Videojuegos.",
+      "Busco proyectos donde el código y el diseño se toquen: sistemas que funcionen de punta a punta, controles que se sientan bien y feedback inmediato. <b>Mira mis juegos en la sección JUEGOS.</b>"
     ],
-    chips: ["PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL", "C++", "C#", "BLENDER"],
+    chips: ["UNITY", "C#", "C++", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
     filas: [
-      { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Software & Game Developer · Monterrey, México" },
-      { img: P(3), tag: "CLASE",  titulo: "Software + Videojuegos", desc: "Backends en Python, agentes de IA, interfaces web y prototipos de juego (Unity, Unreal)." },
-      { img: P(7), tag: "ARMA",   titulo: "Python · JavaScript · C++ · C# · Blender", desc: "Del backend y el despliegue al pulido visual." }
+      { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Game & Software Developer · Monterrey, México" },
+      { img: P(3), tag: "CLASE",  titulo: "Videojuegos + Software", desc: "Gameplay en Unity (C#), prototipos en Unreal, backends en Python, agentes de IA e interfaces web." },
+      { img: P(7), tag: "ARMA",   titulo: "C# · C++ · Python · JavaScript · Blender", desc: "De la mecánica de juego y el backend al pulido visual." }
+    ]
+  },
+
+  juegos: {
+    menu: "JUEGOS",
+    titulo: "JUEGOS",
+    tipo: "juegos",
+    juegos: [
+      { tag: "UNITY", estado: "EN DESARROLLO",
+        titulo: "Parkour — Supervivencia con zombies",
+        pitch: "Juego en tercera persona: cruzas una ciudad infestada, rescatas a un doctor y lo escoltas a la zona segura.",
+        clips: [
+          { src: J("parkour.mp4"), poster: J("parkour.jpg"), label: "COMBATE" },
+          { src: J("ciudad.mp4"),  poster: J("ciudad.jpg"),  label: "CIUDAD" }
+        ],
+        puntos: [
+          "IA de zombies con máquina de estados: patrulla, detecta, persigue, ataca y busca, con NavMesh y puntos de patrulla.",
+          "NPC doctor que hay que encontrar y escoltar; objetivos que se actualizan en pantalla.",
+          "Combate en tercera persona: disparo, munición y recarga, vida, estamina, monedas y botiquines.",
+          "Ciudad con ciclo día/noche y clima, menú de pausa, efectos visuales y audio."
+        ],
+        tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"] },
+
+      { tag: "ROBLOX", estado: "PROTOTIPO",
+        titulo: "Escape en la ciudad",
+        pitch: "Prototipo jugable en Unity de un juego de escape para Roblox. La versión de Roblox cambia los zombies por una invasión alienígena y suma modos todos contra todos y por equipos.",
+        clips: [
+          { src: J("escape.mp4"), poster: J("escape.jpg"), label: "NOCHE" }
+        ],
+        puntos: [
+          "Misiones encadenadas: enciende 3 generadores para abrir la zona segura y rescata al doctor de la clínica.",
+          "Mapa de ciudad de noche con iluminación, clima y hora del día controlables.",
+          "Siguiente paso: pasarlo a Roblox Studio con PvP, equipos, vehículos reparables y monetización."
+        ],
+        tech: ["UNITY 6", "C#", "ROBLOX STUDIO"] },
+
+      { tag: "UNITY", estado: "UVM",
+        titulo: "El Changuito — Carrera de obstáculos 3D",
+        pitch: "Juego de plataformas en tercera persona: llevas a un changuito por una pista de obstáculos contra reloj.",
+        clips: [
+          { src: J("changuito.mp4"), poster: J("changuito.jpg"), label: "GAMEPLAY" }
+        ],
+        puntos: [
+          "Controlador en tercera persona con Starter Assets, Cinemachine, Animator y Blend Trees.",
+          "HUD con temporizador y barra de estamina (TextMeshPro).",
+          "Checkpoints, partículas de polvo, audio procedural y menú principal con cambio de escenas."
+        ],
+        tech: ["UNITY 6", "C#", "CINEMACHINE", "TEXTMESHPRO"] }
     ]
   },
 
@@ -126,14 +176,62 @@ const CV_EN = {
     titulo: "ABOUT ME",
     tipo: "texto",
     parrafos: [
-      "<b>Software and game developer</b>. I build Python backends (Django, FastAPI), React and Next.js interfaces, and <b>AI agents</b> on the Claude API. Currently studying Video Game Development Engineering.",
-      "I look for projects where code and design meet: systems that work end to end, UI that feels alive, and immediate feedback."
+      "<b>Game and software developer</b>. I program gameplay in <b>Unity with C#</b>: enemy AI, combat, missions and HUD. I also build Python backends (Django, FastAPI), React interfaces and <b>AI agents</b> on the Claude API. Currently studying Video Game Development Engineering.",
+      "I look for projects where code and design meet: systems that work end to end, controls that feel good, and immediate feedback. <b>See my games in the GAMES section.</b>"
     ],
-    chips: ["PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL", "C++", "C#", "BLENDER"],
+    chips: ["UNITY", "C#", "C++", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
     filas: [
-      { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Software & Game Developer · Monterrey, Mexico" },
-      { img: P(3), tag: "CLASS",  titulo: "Software + Games", desc: "Python backends, AI agents, web interfaces and game prototypes (Unity, Unreal)." },
-      { img: P(7), tag: "WEAPON", titulo: "Python · JavaScript · C++ · C# · Blender", desc: "From backend and deployment to visual polish." }
+      { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Game & Software Developer · Monterrey, Mexico" },
+      { img: P(3), tag: "CLASS",  titulo: "Games + Software", desc: "Gameplay in Unity (C#), Unreal prototypes, Python backends, AI agents and web interfaces." },
+      { img: P(7), tag: "WEAPON", titulo: "C# · C++ · Python · JavaScript · Blender", desc: "From game mechanics and backend to visual polish." }
+    ]
+  },
+
+  juegos: {
+    menu: "GAMES",
+    titulo: "GAMES",
+    tipo: "juegos",
+    juegos: [
+      { tag: "UNITY", estado: "IN DEVELOPMENT",
+        titulo: "Parkour — Zombie survival",
+        pitch: "Third-person game: cross an infested city, find a doctor and escort him to the safe zone.",
+        clips: [
+          { src: J("parkour.mp4"), poster: J("parkour.jpg"), label: "COMBAT" },
+          { src: J("ciudad.mp4"),  poster: J("ciudad.jpg"),  label: "CITY" }
+        ],
+        puntos: [
+          "Zombie AI with a state machine: patrol, detect, chase, attack and search, using NavMesh and patrol points.",
+          "Doctor NPC to find and escort, with on-screen objectives that update as you progress.",
+          "Third-person combat: shooting, ammo and reload, health, stamina, coins and health pickups.",
+          "City with a day/night cycle and weather, pause menu, visual effects and audio."
+        ],
+        tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"] },
+
+      { tag: "ROBLOX", estado: "PROTOTYPE",
+        titulo: "City Escape",
+        pitch: "Playable Unity prototype of an escape game for Roblox. The Roblox version swaps zombies for an alien invasion and adds free-for-all and team modes.",
+        clips: [
+          { src: J("escape.mp4"), poster: J("escape.jpg"), label: "NIGHT" }
+        ],
+        puntos: [
+          "Chained missions: power 3 generators to open the safe zone, then rescue the doctor from the clinic.",
+          "Night city map with lighting, plus controllable weather and time of day.",
+          "Next step: port to Roblox Studio with PvP, teams, repairable vehicles and monetization."
+        ],
+        tech: ["UNITY 6", "C#", "ROBLOX STUDIO"] },
+
+      { tag: "UNITY", estado: "UVM",
+        titulo: "El Changuito — 3D obstacle course",
+        pitch: "Third-person platformer: guide a little monkey through an obstacle course against the clock.",
+        clips: [
+          { src: J("changuito.mp4"), poster: J("changuito.jpg"), label: "GAMEPLAY" }
+        ],
+        puntos: [
+          "Third-person controller built with Starter Assets, Cinemachine, Animator and Blend Trees.",
+          "HUD with a timer and stamina bar (TextMeshPro).",
+          "Checkpoints, dust particles, procedural audio and a main menu with scene loading."
+        ],
+        tech: ["UNITY 6", "C#", "CINEMACHINE", "TEXTMESHPRO"] }
     ]
   },
 
@@ -234,7 +332,7 @@ const CV_EN = {
 let CV = CV_ES;
 
 /* Orden del menú apilado */
-const ORDEN = ["sobremi", "educacion", "habilidades", "proyectos", "experiencia", "contacto"];
+const ORDEN = ["sobremi", "juegos", "proyectos", "experiencia", "habilidades", "educacion", "contacto"];
 
 /* ============ SONIDO ============
    Usa tu 'assets/persona3 menu sound.wav'.
@@ -290,14 +388,14 @@ const SFX = (() => {
 /* ============ IDIOMA ============ */
 const UI = {
   es: {
-    kicker: "CURRICULUM VITAE", rol: "SOFTWARE & GAME DEVELOPER", start: "PRESS START",
+    kicker: "CURRICULUM VITAE", rol: "GAME & SOFTWARE DEVELOPER", start: "PRESS START",
     mover: "MOVER", abrir: "ABRIR", sonido: "SONIDO",
     cambiar: "CAMBIAR", volver: "VOLVER", idioma: "ENGLISH",
     tocar: "TOCA UNA SECCIÓN", desliza: "DESLIZA PARA CAMBIAR",
     dias: ["DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"]
   },
   en: {
-    kicker: "CURRICULUM VITAE", rol: "SOFTWARE & GAME DEVELOPER", start: "PRESS START",
+    kicker: "CURRICULUM VITAE", rol: "GAME & SOFTWARE DEVELOPER", start: "PRESS START",
     mover: "MOVE", abrir: "OPEN", sonido: "SOUND",
     cambiar: "SWITCH", volver: "BACK", idioma: "ESPAÑOL",
     tocar: "TAP A SECTION", desliza: "SWIPE TO SWITCH",
@@ -436,10 +534,55 @@ function filaHTML(f, tipo, retardo, indice) {
   </${etiqueta}>`;
 }
 
+/* Tarjeta de juego: video de gameplay + que programe + tecnologia */
+function juegoHTML(g, retardo, indice) {
+  const clips = g.clips || [];
+  const c0 = clips[0] || {};
+  const tabs = clips.length > 1
+    ? `<div class="game-clips">${clips.map((c, n) =>
+        `<button class="game-clip${n === 0 ? " on" : ""}" data-src="${esc(c.src)}" data-poster="${esc(c.poster)}">${esc(c.label)}</button>`
+      ).join("")}</div>`
+    : "";
+
+  return `<article class="game" style="animation-delay:${retardo}ms;--i:${indice}">
+    <div class="game-media">
+      <video src="${esc(c0.src)}" poster="${esc(c0.poster)}" autoplay muted loop playsinline preload="metadata"></video>
+      ${tabs}
+    </div>
+    <div class="game-info">
+      <div class="game-head">
+        <span class="game-tag">${esc(g.tag)}</span>
+        ${g.estado ? `<span class="game-estado">${esc(g.estado)}</span>` : ""}
+      </div>
+      <h3 class="game-title">${esc(g.titulo)}</h3>
+      <p class="game-pitch">${esc(g.pitch)}</p>
+      <ul class="game-puntos">${(g.puntos || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      <div class="chips">${(g.tech || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+    </div>
+  </article>`;
+}
+
+/* Cambiar de clip dentro de una tarjeta */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest(".game-clip");
+  if (!b) return;
+  const caja = b.closest(".game-media");
+  const v = caja.querySelector("video");
+  caja.querySelectorAll(".game-clip").forEach(x => x.classList.toggle("on", x === b));
+  v.poster = b.dataset.poster;
+  v.src = b.dataset.src;
+  v.play().catch(() => {});
+  SFX.mover();
+});
+
 function render(id) {
   const d = CV[id];
   let html = "";
   let r = 0;
+
+  if (d.tipo === "juegos") {
+    (d.juegos || []).forEach((g, i) => { html += juegoHTML(g, r, i); r += 90; });
+  }
 
   if (d.tipo === "texto") {
     html += `<div class="prose" style="animation-delay:0ms">` +
