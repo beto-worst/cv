@@ -47,7 +47,8 @@ const CV_ES = {
           "Combate en tercera persona: disparo, munición y recarga, vida, estamina, monedas y botiquines.",
           "Ciudad con ciclo día/noche y clima, menú de pausa, efectos visuales y audio."
         ],
-        tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"] },
+        tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"],
+        link: { url: "https://github.com/beto-worst/parkour-unity", label: "VER CÓDIGO EN GITHUB" } },
 
       { tag: "ROBLOX", estado: "PROTOTIPO",
         titulo: "Escape en la ciudad",
@@ -60,7 +61,8 @@ const CV_ES = {
           "Mapa de ciudad de noche con iluminación, clima y hora del día controlables.",
           "Siguiente paso: pasarlo a Roblox Studio con PvP, equipos, vehículos reparables y monetización."
         ],
-        tech: ["UNITY 6", "C#", "ROBLOX STUDIO"] },
+        tech: ["UNITY 6", "C#", "ROBLOX STUDIO"],
+        link: { url: "https://github.com/beto-worst/parkour-unity", label: "VER CÓDIGO EN GITHUB" } },
 
       { tag: "UNITY", estado: "UVM",
         titulo: "El Changuito — Carrera de obstáculos 3D",
@@ -205,7 +207,8 @@ const CV_EN = {
           "Third-person combat: shooting, ammo and reload, health, stamina, coins and health pickups.",
           "City with a day/night cycle and weather, pause menu, visual effects and audio."
         ],
-        tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"] },
+        tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"],
+        link: { url: "https://github.com/beto-worst/parkour-unity", label: "VIEW CODE ON GITHUB" } },
 
       { tag: "ROBLOX", estado: "PROTOTYPE",
         titulo: "City Escape",
@@ -218,7 +221,8 @@ const CV_EN = {
           "Night city map with lighting, plus controllable weather and time of day.",
           "Next step: port to Roblox Studio with PvP, teams, repairable vehicles and monetization."
         ],
-        tech: ["UNITY 6", "C#", "ROBLOX STUDIO"] },
+        tech: ["UNITY 6", "C#", "ROBLOX STUDIO"],
+        link: { url: "https://github.com/beto-worst/parkour-unity", label: "VIEW CODE ON GITHUB" } },
 
       { tag: "UNITY", estado: "UVM",
         titulo: "El Changuito — 3D obstacle course",
@@ -558,6 +562,7 @@ function juegoHTML(g, retardo, indice) {
       <p class="game-pitch">${esc(g.pitch)}</p>
       <ul class="game-puntos">${(g.puntos || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       <div class="chips">${(g.tech || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+      ${g.link ? `<a class="game-link" href="${esc(g.link.url)}" target="_blank" rel="noopener">${esc(g.link.label)} ↗</a>` : ""}
     </div>
   </article>`;
 }

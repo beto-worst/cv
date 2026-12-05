@@ -598,3 +598,18 @@ body.has-video .bg-vignette{
 }
 .lang-btn:hover{color:var(--white);}
 .lang-btn:hover b{background:var(--cyan);}
+
+/* Boton de codigo en la tarjeta de juego */
+.game-link{
+  align-self:flex-start; margin-top:.6rem;
+  font-family:'Anton',sans-serif; font-size:.8rem; letter-spacing:.16em;
+  color:var(--white); background:var(--red); text-decoration:none;
+  padding:.45em 1em; transform:skewX(var(--skew));
+  transition:background .15s, color .15s, transform .15s;
+}
+.game-link:hover{background:var(--white); color:var(--blue); transform:skewX(var(--skew)) translateX(4px);}
+@media (max-width:820px){ .game-link{transform:none;} }
+
+/* La barra de teclas no se encima con el contenido al hacer scroll */
+.hints-detail{background:linear-gradient(0deg, rgba(3,14,52,.95) 40%, rgba(3,14,52,0)); padding-top:1.4rem;}
+@media (max-width:820px){ .hints-detail{background:none; padding-top:1.6rem;} }
