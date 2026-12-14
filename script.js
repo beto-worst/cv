@@ -34,9 +34,9 @@ const CV_ES = {
     titulo: "JUEGOS",
     tipo: "juegos",
     juegos: [
-      { tag: "UNITY · ANDROID", estado: "EN DESARROLLO",
+      { tag: "UNITY · ANDROID", estado: "PRÓXIMAMENTE",
         titulo: "Rescate Z — Supervivencia móvil",
-        pitch: "Juego de supervivencia con zombies para celular (Google Play): cada nivel genera un mapa nuevo y una misión al azar.",
+        pitch: "Juego de supervivencia con zombies para celular, próximamente en Google Play: cada nivel genera un mapa nuevo y una misión al azar.",
         clips: [
           { src: J("rescatez_mapas.mp4"), poster: J("rescatez_mapas.jpg"), label: "MAPAS" },
           { src: J("rescatez_juego.mp4"), poster: J("rescatez_juego.jpg"), label: "GAMEPLAY" }
@@ -210,9 +210,9 @@ const CV_EN = {
     titulo: "GAMES",
     tipo: "juegos",
     juegos: [
-      { tag: "UNITY · ANDROID", estado: "IN DEVELOPMENT",
+      { tag: "UNITY · ANDROID", estado: "COMING SOON",
         titulo: "Rescate Z — Mobile survival",
-        pitch: "Zombie survival game for mobile (Google Play): every level generates a new map and a random mission.",
+        pitch: "Zombie survival game for mobile, coming soon to Google Play: every level generates a new map and a random mission.",
         clips: [
           { src: J("rescatez_mapas.mp4"), poster: J("rescatez_mapas.jpg"), label: "MAPS" },
           { src: J("rescatez_juego.mp4"), poster: J("rescatez_juego.jpg"), label: "GAMEPLAY" }
