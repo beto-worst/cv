@@ -21,7 +21,7 @@ const CV_ES = {
       "Desarrollador de <b>videojuegos y software</b>. Programo gameplay en <b>Unity con C#</b>: IA de enemigos, combate, misiones y HUD. También construyo backends en Python (Django, FastAPI), interfaces en React y <b>agentes de IA</b> sobre la API de Claude. Estudio Ingeniería en Desarrollo de Videojuegos.",
       "Busco proyectos donde el código y el diseño se toquen: sistemas que funcionen de punta a punta, controles que se sientan bien y feedback inmediato. <b>Mira mis juegos en la sección JUEGOS.</b>"
     ],
-    chips: ["UNITY", "C#", "C++", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
+    chips: ["UNITY", "C#", "C++", "HLSL", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
     filas: [
       { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Game & Software Developer · Monterrey, México" },
       { img: P(3), tag: "CLASE",  titulo: "Videojuegos + Software", desc: "Gameplay en Unity (C#), prototipos en Unreal, backends en Python, agentes de IA e interfaces web." },
@@ -34,6 +34,22 @@ const CV_ES = {
     titulo: "JUEGOS",
     tipo: "juegos",
     juegos: [
+      { tag: "UNITY · ANDROID", estado: "EN DESARROLLO",
+        titulo: "Rescate Z — Supervivencia móvil",
+        pitch: "Juego de supervivencia con zombies para celular (Google Play): cada nivel genera un mapa nuevo y una misión al azar.",
+        clips: [
+          { src: J("rescatez_mapas.mp4"), poster: J("rescatez_mapas.jpg"), label: "MAPAS" },
+          { src: J("rescatez_juego.mp4"), poster: J("rescatez_juego.jpg"), label: "GAMEPLAY" }
+        ],
+        puntos: [
+          "6 mapas procedurales (ciudad, hospital, pueblo, base militar, centro comercial y granja) con cuartos, muros y cofres distintos en cada partida.",
+          "Misiones aleatorias: encender generadores, encontrar la radio, juntar medicinas, armar el mapa de escape o rescatar al doctor.",
+          "Shader propio en HLSL para URP: ventanas procedurales que se encienden de noche, suciedad y efecto mojado con la lluvia.",
+          "Look visual por mapa (gradación de color, luz de contorno, SSAO) con calidad gráfica ajustable para celulares de gama media.",
+          "Controles táctiles con joystick virtual, armas cuerpo a cuerpo, tienda y progreso guardado."
+        ],
+        tech: ["UNITY 6", "C#", "HLSL", "URP", "ANDROID", "PROCEDURAL"] },
+
       { tag: "UNITY", estado: "EN DESARROLLO",
         titulo: "Parkour — Supervivencia con zombies",
         pitch: "Juego en tercera persona: cruzas una ciudad infestada, rescatas a un doctor y lo escoltas a la zona segura.",
@@ -107,7 +123,7 @@ const CV_ES = {
       { img: P(3),  tag: "LENGUAJE", titulo: "SQL",
         desc: "MySQL · modelado de datos · consultas" },
       { img: P(8),  tag: "MOTORES",  titulo: "Unreal Engine · Unity",
-        desc: "Proyectos de videojuegos en Unreal Engine (C++) y Unity (C#)" },
+        desc: "Proyectos de videojuegos en Unreal Engine (C++) y Unity (C#) · shaders HLSL en URP · generación procedural de mapas · juegos para Android" },
       { img: P(4),  tag: "HERRAMIENTAS", titulo: "Git · Docker · AWS",
         desc: "Git/GitHub · contenedores Docker · despliegue en servidor AWS EC2" },
       { img: P(6),  tag: "3D", titulo: "Blender",
@@ -181,7 +197,7 @@ const CV_EN = {
       "<b>Game and software developer</b>. I program gameplay in <b>Unity with C#</b>: enemy AI, combat, missions and HUD. I also build Python backends (Django, FastAPI), React interfaces and <b>AI agents</b> on the Claude API. Currently studying Video Game Development Engineering.",
       "I look for projects where code and design meet: systems that work end to end, controls that feel good, and immediate feedback. <b>See my games in the GAMES section.</b>"
     ],
-    chips: ["UNITY", "C#", "C++", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
+    chips: ["UNITY", "C#", "C++", "HLSL", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
     filas: [
       { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Game & Software Developer · Monterrey, Mexico" },
       { img: P(3), tag: "CLASS",  titulo: "Games + Software", desc: "Gameplay in Unity (C#), Unreal prototypes, Python backends, AI agents and web interfaces." },
@@ -194,6 +210,22 @@ const CV_EN = {
     titulo: "GAMES",
     tipo: "juegos",
     juegos: [
+      { tag: "UNITY · ANDROID", estado: "IN DEVELOPMENT",
+        titulo: "Rescate Z — Mobile survival",
+        pitch: "Zombie survival game for mobile (Google Play): every level generates a new map and a random mission.",
+        clips: [
+          { src: J("rescatez_mapas.mp4"), poster: J("rescatez_mapas.jpg"), label: "MAPS" },
+          { src: J("rescatez_juego.mp4"), poster: J("rescatez_juego.jpg"), label: "GAMEPLAY" }
+        ],
+        puntos: [
+          "6 procedural maps (city, hospital, town, military base, shopping mall and farm) with different rooms, walls and loot chests every run.",
+          "Random missions: power generators, find the radio, collect medicine, piece together the escape map or rescue the doctor.",
+          "Custom HLSL shader for URP: procedural windows that light up at night, grime and a wet look when it rains.",
+          "Per-map visual look (color grading, rim light, SSAO) with adjustable graphics quality for mid-range phones.",
+          "Touch controls with a virtual joystick, melee weapons, a shop and saved progress."
+        ],
+        tech: ["UNITY 6", "C#", "HLSL", "URP", "ANDROID", "PROCEDURAL"] },
+
       { tag: "UNITY", estado: "IN DEVELOPMENT",
         titulo: "Parkour — Zombie survival",
         pitch: "Third-person game: cross an infested city, find a doctor and escort him to the safe zone.",
@@ -267,7 +299,7 @@ const CV_EN = {
       { img: P(3),  tag: "LANGUAGE", titulo: "SQL",
         desc: "MySQL · data modeling · queries" },
       { img: P(8),  tag: "ENGINES",  titulo: "Unreal Engine · Unity",
-        desc: "Game projects in Unreal Engine (C++) and Unity (C#)" },
+        desc: "Game projects in Unreal Engine (C++) and Unity (C#) · HLSL shaders in URP · procedural map generation · Android games" },
       { img: P(4),  tag: "TOOLS", titulo: "Git · Docker · AWS",
         desc: "Git/GitHub · Docker containers · AWS EC2 server deployment" },
       { img: P(6),  tag: "3D", titulo: "Blender",
