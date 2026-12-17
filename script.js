@@ -19,9 +19,9 @@ const CV_ES = {
     tipo: "texto",
     parrafos: [
       "Desarrollador de <b>videojuegos y software</b>. Programo gameplay en <b>Unity con C#</b>: IA de enemigos, combate, misiones y HUD. También construyo backends en Python (Django, FastAPI), interfaces en React y <b>agentes de IA</b> sobre la API de Claude. Estudio Ingeniería en Desarrollo de Videojuegos.",
-      "Busco proyectos donde el código y el diseño se toquen: sistemas que funcionen de punta a punta, controles que se sientan bien y feedback inmediato. <b>Mira mis juegos en la sección JUEGOS.</b>"
+      "Busco proyectos donde el código y el diseño se toquen: sistemas que funcionen de punta a punta, controles que se sientan bien y feedback inmediato. <b>Todos los juegos y proyectos de este CV los diseñé y programé yo.</b> Mira mis juegos en la sección JUEGOS."
     ],
-    chips: ["UNITY", "C#", "C++", "HLSL", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
+    chips: ["UNITY", "C#", "C++", "HLSL", "OPENGL", "BLENDER", "ZBRUSH", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
     filas: [
       { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Game & Software Developer · Monterrey, México" },
       { img: P(3), tag: "CLASE",  titulo: "Videojuegos + Software", desc: "Gameplay en Unity (C#), prototipos en Unreal, backends en Python, agentes de IA e interfaces web." },
@@ -48,7 +48,8 @@ const CV_ES = {
           "Look visual por mapa (gradación de color, luz de contorno, SSAO) con calidad gráfica ajustable para celulares de gama media.",
           "Controles táctiles con joystick virtual, armas cuerpo a cuerpo, tienda y progreso guardado."
         ],
-        tech: ["UNITY 6", "C#", "HLSL", "URP", "ANDROID", "PROCEDURAL"] },
+        tech: ["UNITY 6", "C#", "HLSL", "URP", "ANDROID", "PROCEDURAL"],
+        rol: { tag: "HECHO POR MÍ", texto: "Proyecto individual: diseñé y programé todo el juego — generación de mapas, misiones, shader HLSL, controles táctiles, tienda y UI." } },
 
       { tag: "UNITY", estado: "EN DESARROLLO",
         titulo: "Parkour — Supervivencia con zombies",
@@ -64,6 +65,7 @@ const CV_ES = {
           "Ciudad con ciclo día/noche y clima, menú de pausa, efectos visuales y audio."
         ],
         tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"],
+        rol: { tag: "HECHO POR MÍ", texto: "Proyecto individual: programé la IA de los zombies, el combate, el NPC, los objetivos y los sistemas de la ciudad." },
         link: { url: "https://github.com/beto-worst/parkour-unity", label: "VER CÓDIGO EN GITHUB" } },
 
       { tag: "ROBLOX", estado: "PROTOTIPO",
@@ -78,6 +80,7 @@ const CV_ES = {
           "Siguiente paso: pasarlo a Roblox Studio con PvP, equipos, vehículos reparables y monetización."
         ],
         tech: ["UNITY 6", "C#", "ROBLOX STUDIO"],
+        rol: { tag: "HECHO POR MÍ", texto: "Proyecto individual: diseñé las misiones, programé su lógica y armé el mapa, la iluminación y el clima." },
         link: { url: "https://github.com/beto-worst/parkour-unity", label: "VER CÓDIGO EN GITHUB" } },
 
       { tag: "UNITY", estado: "UVM",
@@ -91,7 +94,8 @@ const CV_ES = {
           "HUD con temporizador y barra de estamina (TextMeshPro).",
           "Checkpoints, partículas de polvo, audio procedural y menú principal con cambio de escenas."
         ],
-        tech: ["UNITY 6", "C#", "CINEMACHINE", "TEXTMESHPRO"] }
+        tech: ["UNITY 6", "C#", "CINEMACHINE", "TEXTMESHPRO"],
+        rol: { tag: "HECHO POR MÍ", texto: "Proyecto individual (UVM): programé el controlador, el HUD, los checkpoints, las partículas y el audio." } }
     ]
   },
 
@@ -122,12 +126,16 @@ const CV_ES = {
         desc: "Maquetación responsiva · Flexbox · Grid · animaciones y transforms · mobile-first" },
       { img: P(3),  tag: "LENGUAJE", titulo: "SQL",
         desc: "MySQL · modelado de datos · consultas" },
+      { img: P(7),  tag: "LENGUAJE", titulo: "C# · C++",
+        desc: "C# para gameplay en Unity · C++ con OpenGL y GLFW (iluminación Phong, texturas) y en Unreal Engine" },
       { img: P(8),  tag: "MOTORES",  titulo: "Unreal Engine · Unity",
         desc: "Proyectos de videojuegos en Unreal Engine (C++) y Unity (C#) · shaders HLSL en URP · generación procedural de mapas · juegos para Android" },
       { img: P(4),  tag: "HERRAMIENTAS", titulo: "Git · Docker · AWS",
         desc: "Git/GitHub · contenedores Docker · despliegue en servidor AWS EC2" },
       { img: P(6),  tag: "3D", titulo: "Blender",
         desc: "Modelado · animación 3D · render" },
+      { img: P(2),  tag: "3D", titulo: "ZBrush",
+        desc: "Escultura digital · retopología · horneado de mapas normales high → low poly · exportación a motor" },
       { img: P(7),  tag: "DISEÑO", titulo: "Figma · Suite de Adobe",
         desc: "Prototipado · UI/UX · Photoshop · Illustrator · After Effects · Premiere Pro" },
       { img: P(9),  tag: "IDIOMAS", titulo: "Español · Inglés",
@@ -141,11 +149,23 @@ const CV_ES = {
     tipo: "lista",
     filas: [
       { img: P(5), tag: "IA", titulo: "Athena — Agente de IA inmobiliario",
-        desc: "Producto personal. Agente de IA con tool calling: el modelo decide por sí mismo cuándo buscar en el inventario de propiedades y responde con los resultados. Integración con la API de Claude y lectura de inventarios reales en Excel. Arquitectura multi-inquilino: un servidor atiende a varias inmobiliarias, cada una con su marca e inventario. Responde dudas y califica prospectos antes de pasarlos a un agente.",
+        desc: "Producto propio, diseñado y programado por mí. Agente de IA con tool calling: el modelo decide por sí mismo cuándo buscar en el inventario de propiedades y responde con los resultados. Integración con la API de Claude y lectura de inventarios reales en Excel. Arquitectura multi-inquilino: un servidor atiende a varias inmobiliarias, cada una con su marca e inventario. Responde dudas y califica prospectos antes de pasarlos a un agente.",
         valor: "FastAPI · Claude API", badge: "NEW" },
       { img: P(2), tag: "WEB", titulo: "Este CV interactivo",
-        desc: "Interfaz estilo Persona 3 navegable con teclado, con sonido generado y versiones en español e inglés, en HTML, CSS y JavaScript puro.",
+        desc: "Lo diseñé y programé yo: interfaz estilo Persona 3 navegable con teclado, con sonido generado y versiones en español e inglés, en HTML, CSS y JavaScript puro.",
         valor: "JS · CSS" },
+      { img: P(6), tag: "3D", titulo: "Criatura para videojuego — de ZBrush al motor",
+        desc: "Proyecto individual (UVM). Esculpí una criatura antropomórfica en ZBrush, hice yo la retopología del cuerpo y del rostro, horneé los mapas normales de high a low poly y la preparé para importarla a un motor de juego.",
+        valor: "ZBrush" },
+      { img: P(3), tag: "C++", titulo: "Gráficos 3D con OpenGL",
+        desc: "Programé desde cero una escena 3D con iluminación Phong y varias primitivas, y un triángulo con textura que rota, en C++ con OpenGL y GLFW.",
+        valor: "C++ · OpenGL" },
+      { img: P(1), tag: "WEB", titulo: "Sitio web accesible — Casa Mejor Norte",
+        desc: "Proyecto UVM. Diseñé y programé un sitio web aplicando los principios de accesibilidad POUR (perceptible, operable, comprensible y robusto) para un modelo de financiamiento de vivienda en Monterrey.",
+        valor: "HTML · CSS" },
+      { img: P(9), tag: "VIDEO", titulo: "Serie de cortos animados — Backrooms",
+        desc: "Creo y publico en Instagram y TikTok una serie de historias animadas cortas: armo los guiones, genero la narración con voz de IA (ElevenLabs) y edito cada video.",
+        valor: "ElevenLabs" },
       { img: P(10), tag: "3D", titulo: "Animaciones para videojuegos",
         desc: "Animación 3D en proyectos de videojuegos.",
         valor: "Blender" }
@@ -195,9 +215,9 @@ const CV_EN = {
     tipo: "texto",
     parrafos: [
       "<b>Game and software developer</b>. I program gameplay in <b>Unity with C#</b>: enemy AI, combat, missions and HUD. I also build Python backends (Django, FastAPI), React interfaces and <b>AI agents</b> on the Claude API. Currently studying Video Game Development Engineering.",
-      "I look for projects where code and design meet: systems that work end to end, controls that feel good, and immediate feedback. <b>See my games in the GAMES section.</b>"
+      "I look for projects where code and design meet: systems that work end to end, controls that feel good, and immediate feedback. <b>Every game and project in this CV was designed and built by me.</b> See my games in the GAMES section."
     ],
-    chips: ["UNITY", "C#", "C++", "HLSL", "BLENDER", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
+    chips: ["UNITY", "C#", "C++", "HLSL", "OPENGL", "BLENDER", "ZBRUSH", "PYTHON", "DJANGO", "FASTAPI", "CLAUDE API", "JAVASCRIPT", "REACT", "SQL"],
     filas: [
       { img: P(1), tag: "LEADER", titulo: "Alberto Vázquez", desc: "Game & Software Developer · Monterrey, Mexico" },
       { img: P(3), tag: "CLASS",  titulo: "Games + Software", desc: "Gameplay in Unity (C#), Unreal prototypes, Python backends, AI agents and web interfaces." },
@@ -224,7 +244,8 @@ const CV_EN = {
           "Per-map visual look (color grading, rim light, SSAO) with adjustable graphics quality for mid-range phones.",
           "Touch controls with a virtual joystick, melee weapons, a shop and saved progress."
         ],
-        tech: ["UNITY 6", "C#", "HLSL", "URP", "ANDROID", "PROCEDURAL"] },
+        tech: ["UNITY 6", "C#", "HLSL", "URP", "ANDROID", "PROCEDURAL"],
+        rol: { tag: "MADE BY ME", texto: "Solo project: I designed and programmed the whole game — map generation, missions, HLSL shader, touch controls, shop and UI." } },
 
       { tag: "UNITY", estado: "IN DEVELOPMENT",
         titulo: "Parkour — Zombie survival",
@@ -240,6 +261,7 @@ const CV_EN = {
           "City with a day/night cycle and weather, pause menu, visual effects and audio."
         ],
         tech: ["UNITY 6", "C#", "NAVMESH", "ANIMATOR", "UI"],
+        rol: { tag: "MADE BY ME", texto: "Solo project: I programmed the zombie AI, combat, the NPC, objectives and the city systems." },
         link: { url: "https://github.com/beto-worst/parkour-unity", label: "VIEW CODE ON GITHUB" } },
 
       { tag: "ROBLOX", estado: "PROTOTYPE",
@@ -254,6 +276,7 @@ const CV_EN = {
           "Next step: port to Roblox Studio with PvP, teams, repairable vehicles and monetization."
         ],
         tech: ["UNITY 6", "C#", "ROBLOX STUDIO"],
+        rol: { tag: "MADE BY ME", texto: "Solo project: I designed the missions, programmed their logic and built the map, lighting and weather." },
         link: { url: "https://github.com/beto-worst/parkour-unity", label: "VIEW CODE ON GITHUB" } },
 
       { tag: "UNITY", estado: "UVM",
@@ -267,7 +290,8 @@ const CV_EN = {
           "HUD with a timer and stamina bar (TextMeshPro).",
           "Checkpoints, dust particles, procedural audio and a main menu with scene loading."
         ],
-        tech: ["UNITY 6", "C#", "CINEMACHINE", "TEXTMESHPRO"] }
+        tech: ["UNITY 6", "C#", "CINEMACHINE", "TEXTMESHPRO"],
+        rol: { tag: "MADE BY ME", texto: "Solo project (UVM): I programmed the controller, HUD, checkpoints, particles and audio." } }
     ]
   },
 
@@ -298,12 +322,16 @@ const CV_EN = {
         desc: "Responsive layout · Flexbox · Grid · animations and transforms · mobile-first" },
       { img: P(3),  tag: "LANGUAGE", titulo: "SQL",
         desc: "MySQL · data modeling · queries" },
+      { img: P(7),  tag: "LANGUAGE", titulo: "C# · C++",
+        desc: "C# for Unity gameplay · C++ with OpenGL and GLFW (Phong lighting, textures) and in Unreal Engine" },
       { img: P(8),  tag: "ENGINES",  titulo: "Unreal Engine · Unity",
         desc: "Game projects in Unreal Engine (C++) and Unity (C#) · HLSL shaders in URP · procedural map generation · Android games" },
       { img: P(4),  tag: "TOOLS", titulo: "Git · Docker · AWS",
         desc: "Git/GitHub · Docker containers · AWS EC2 server deployment" },
       { img: P(6),  tag: "3D", titulo: "Blender",
         desc: "Modeling · 3D animation · rendering" },
+      { img: P(2),  tag: "3D", titulo: "ZBrush",
+        desc: "Digital sculpting · retopology · high → low poly normal map baking · export to engine" },
       { img: P(7),  tag: "DESIGN", titulo: "Figma · Adobe Suite",
         desc: "Prototyping · UI/UX · Photoshop · Illustrator · After Effects · Premiere Pro" },
       { img: P(9),  tag: "LANGUAGES", titulo: "Spanish · English",
@@ -317,11 +345,23 @@ const CV_EN = {
     tipo: "lista",
     filas: [
       { img: P(5), tag: "AI", titulo: "Athena — AI agent for real estate",
-        desc: "Personal product. AI agent with tool calling: the model decides on its own when to search the property inventory and answers from the results. Claude API integration and parsing of real Excel property inventories. Multi-tenant architecture: one server serves several agencies, each with its own brand and inventory. Answers questions and qualifies leads before handing them to an agent.",
+        desc: "My own product, designed and built by me. AI agent with tool calling: the model decides on its own when to search the property inventory and answers from the results. Claude API integration and parsing of real Excel property inventories. Multi-tenant architecture: one server serves several agencies, each with its own brand and inventory. Answers questions and qualifies leads before handing them to an agent.",
         valor: "FastAPI · Claude API", badge: "NEW" },
       { img: P(2), tag: "WEB", titulo: "This interactive CV",
-        desc: "Keyboard-navigable Persona 3–style interface with generated sound and ES/EN versions, written in plain HTML, CSS and JavaScript.",
+        desc: "Designed and coded by me: a keyboard-navigable Persona 3–style interface with generated sound and ES/EN versions, written in plain HTML, CSS and JavaScript.",
         valor: "JS · CSS" },
+      { img: P(6), tag: "3D", titulo: "Game-ready creature — from ZBrush to engine",
+        desc: "Solo project (UVM). I sculpted an anthropomorphic creature in ZBrush, did the body and face retopology myself, baked high-to-low poly normal maps and prepared it for import into a game engine.",
+        valor: "ZBrush" },
+      { img: P(3), tag: "C++", titulo: "3D graphics with OpenGL",
+        desc: "Programmed from scratch a 3D scene with Phong lighting and several primitives, plus a rotating textured triangle, in C++ with OpenGL and GLFW.",
+        valor: "C++ · OpenGL" },
+      { img: P(1), tag: "WEB", titulo: "Accessible website — Casa Mejor Norte",
+        desc: "UVM project. I designed and coded a website following the POUR accessibility principles (perceivable, operable, understandable, robust) for a home-improvement financing model in Monterrey.",
+        valor: "HTML · CSS" },
+      { img: P(9), tag: "VIDEO", titulo: "Animated short series — Backrooms",
+        desc: "I create and post a series of short animated stories on Instagram and TikTok: I put together the scripts, generate the narration with AI voice (ElevenLabs) and edit every video.",
+        valor: "ElevenLabs" },
       { img: P(10), tag: "3D", titulo: "Game animations",
         desc: "3D animation on game projects.",
         valor: "Blender" }
@@ -592,6 +632,7 @@ function juegoHTML(g, retardo, indice) {
       </div>
       <h3 class="game-title">${esc(g.titulo)}</h3>
       <p class="game-pitch">${esc(g.pitch)}</p>
+      ${g.rol ? `<p class="game-rol"><b>${esc(g.rol.tag)}</b><span>${esc(g.rol.texto)}</span></p>` : ""}
       <ul class="game-puntos">${(g.puntos || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
       <div class="chips">${(g.tech || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
       ${g.link ? `<a class="game-link" href="${esc(g.link.url)}" target="_blank" rel="noopener">${esc(g.link.label)} ↗</a>` : ""}
