@@ -690,6 +690,7 @@ function mostrarSeccion(i, silencioso = false) {
   render(id);
   moverCursor(cursor, true);
   irAlHash("#" + id);
+  contarVisita("seccion/" + id, "Sección: " + CV_ES[id].titulo);
   if (!silencioso) SFX.mover();
 }
 
@@ -822,3 +823,23 @@ setInterval(reloj, 15000);
   v.addEventListener("loadeddata", listo);
   v.play().catch(() => {});
 })();
+
+
+/* ============ ESTADÍSTICAS (GoatCounter) ============
+   Panel: https://worst0n1.goatcounter.com
+   Cuenta qué secciones abren y qué enlaces pulsan. */
+function contarVisita(path, title) {
+  try {
+    if (window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({ path, title, event: true });
+  } catch (e) { /* el contador nunca debe romper la página */ }
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  const url = a.getAttribute("href");
+  if (/github\.com/.test(url))        contarVisita("clic/github", "Clic: " + url);
+  else if (/linkedin\.com/.test(url)) contarVisita("clic/linkedin", "Clic: LinkedIn");
+  else if (/^mailto:/.test(url))      contarVisita("clic/email", "Clic: Email");
+});
